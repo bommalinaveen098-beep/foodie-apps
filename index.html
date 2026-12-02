@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Download Foodiee App</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: Arial, sans-serif;
+      background: #090d16;
+      color: #ffffff;
+    }
+    .card {
+      width: 100%;
+      max-width: 380px;
+      background: #111827;
+      border: 1px solid rgba(252, 128, 25, 0.35);
+      border-radius: 28px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(252, 128, 25, 0.16);
+      color: #fb923c;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    p.subtitle {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-bottom: 20px;
+    }
+    .qr-wrapper {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 256px;
+      height: 256px;
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 22px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+    .qr-wrapper img.qr-img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 10px;
+    }
+    .qr-wrapper img.center-logo {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+      background: #ffffff;
+      padding: 5px;
+      border-radius: 14px;
+      border: 2px solid #fc8019;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+    .btn {
+      display: inline-block;
+      width: 100%;
+      margin-top: 22px;
+      padding: 14px 18px;
+      background: linear-gradient(90deg, #fc8019, #f59e0b);
+      color: #090d16;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      border-radius: 16px;
+    }
+    .note {
+      margin-top: 14px;
+      font-size: 11px;
+      color: #64748b;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">Foodiee Official Android App</div>
+    <h1>Foodiee Customer App</h1>
+    <p class="subtitle">Scan the QR code with your phone camera or tap below to download APK</p>
+
+    <div class="qr-wrapper">
+      <img
+        class="qr-img"
+        src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&ecc=H&data=https://bommalinaveen098-beep.github.io/foodie-apps/customer-app.apk"
+        alt="Foodiee Customer App QR Code"
+      />
+      <img
+        class="center-logo"
+        src="./logo.png"
+        alt="Foodiee Logo"
+      />
+    </div>
+
+    <a
+      class="btn"
+      href="https://bommalinaveen098-beep.github.io/foodie-apps/customer-app.apk"
+      download="customer-app.apk"
+    >
+      Download customer-app.apk
+    </a>
+
+    <div class="note">
+      Direct URL: https://bommalinaveen098-beep.github.io/foodie-apps/customer-app.apk
+    </div>
+  </div>
+</body>
+</html>
