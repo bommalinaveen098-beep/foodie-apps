@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="te">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Download Foodiee App</title>
+  <title>Foodiee App — Scan & Download</title>
   <style>
     * {
       box-sizing: border-box;
@@ -12,128 +12,256 @@
     }
     body {
       min-height: 100vh;
+      background: #0f172a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      gap: 16px;
+    }
+
+    /* Shop Counter Sticker Card */
+    .sticker {
+      width: 100%;
+      max-width: 380px;
+      background: linear-gradient(160deg, #111827 0%, #090d16 65%, #1e1b18 100%);
+      border: 4px solid #fc8019;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .top-banner {
+      background: linear-gradient(90deg, #fc8019, #f59e0b);
+      color: #090d16;
+      padding: 16px 14px 14px;
+    }
+    .brand-row {
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
-      font-family: Arial, sans-serif;
-      background: #090d16;
-      color: #ffffff;
+      gap: 10px;
     }
-    .card {
-      width: 100%;
-      max-width: 380px;
-      background: #111827;
-      border: 1px solid rgba(252, 128, 25, 0.35);
-      border-radius: 28px;
-      padding: 28px 22px;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    .brand-row img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 3px;
+      object-fit: contain;
     }
-    .badge {
-      display: inline-block;
-      background: rgba(252, 128, 25, 0.16);
-      color: #fb923c;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 6px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
+    .brand-name {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
     }
-    h1 {
-      font-size: 22px;
+    .tagline {
+      font-size: 12px;
       font-weight: 800;
-      margin-bottom: 6px;
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
     }
-    p.subtitle {
+
+    .content {
+      padding: 20px 20px 18px;
+    }
+
+    .headline {
+      font-size: 20px;
+      font-weight: 900;
+      color: #fbbf24;
+      line-height: 1.25;
+    }
+    .sub-headline {
       font-size: 13px;
-      color: #94a3b8;
-      margin-bottom: 20px;
+      color: #e2e8f0;
+      margin-top: 4px;
+      font-weight: 600;
     }
-    .qr-wrapper {
+
+    .qr-box {
       position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 256px;
-      height: 256px;
+      width: 236px;
+      height: 236px;
       background: #ffffff;
       padding: 12px;
-      border-radius: 22px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      border-radius: 24px;
+      margin: 18px auto 14px;
+      border: 4px solid #fc8019;
+      box-shadow: 0 10px 28px rgba(252, 128, 2, 0.28);
     }
-    .qr-wrapper img.qr-img {
+    .qr-box img.qr-img {
       width: 100%;
       height: 100%;
       display: block;
       border-radius: 10px;
     }
-    .qr-wrapper img.center-logo {
+    .qr-box img.center-logo {
       position: absolute;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 56px;
-      height: 56px;
+      width: 52px;
+      height: 52px;
       object-fit: contain;
       background: #ffffff;
-      padding: 5px;
+      padding: 4px;
       border-radius: 14px;
       border: 2px solid #fc8019;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
     }
-    .btn {
+
+    .scan-pill {
       display: inline-block;
-      width: 100%;
-      margin-top: 22px;
-      padding: 14px 18px;
-      background: linear-gradient(90deg, #fc8019, #f59e0b);
+      background: #fc8019;
       color: #090d16;
-      font-size: 14px;
-      font-weight: 800;
-      text-decoration: none;
-      border-radius: 16px;
+      font-size: 13px;
+      font-weight: 900;
+      padding: 8px 18px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
     }
-    .note {
-      margin-top: 14px;
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.2);
       font-size: 11px;
-      color: #64748b;
-      word-break: break-all;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+    .feature-item {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 8px 4px;
+      border-radius: 12px;
+    }
+
+    .footer-strip {
+      background: #1e293b;
+      padding: 10px 14px;
+      font-size: 11px;
+      color: #94a3b8;
+      font-weight: 700;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .footer-strip span {
+      color: #fb923c;
+    }
+
+    .actions {
+      width: 100%;
+      max-width: 380px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .download-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: linear-gradient(90deg, #10b981, #059669);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 13px 18px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .print-btn {
+      width: 100%;
+      background: #1e293b;
+      color: #fbbf24;
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      padding: 11px 18px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .actions {
+        display: none;
+      }
+      .sticker {
+        box-shadow: none;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="badge">Foodiee Official Android App</div>
-    <h1>Foodiee Customer App</h1>
-    <p class="subtitle">Scan the QR code with your phone camera or tap below to download APK</p>
 
-    <div class="qr-wrapper">
-      <img
-        class="qr-img"
-        src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&ecc=H&data=https://bommalinaveen098-beep.github.io/foodie-apps/customer-app.apk"
-        alt="Foodiee Customer App QR Code"
-      />
-      <img
-        class="center-logo"
-        src="./logo.png"
-        alt="Foodiee Logo"
-      />
+  <div class="sticker">
+    <div class="top-banner">
+      <div class="brand-row">
+        <img src="./logo.png" alt="Foodiee Logo" />
+        <div class="brand-name">FOODIEE</div>
+      </div>
+      <div class="tagline">Food • Groceries • Sweets & Snacks</div>
     </div>
 
+    <div class="content">
+      <div class="headline">ఇంటి నుండే ఆర్డర్ చేయండి!</div>
+      <div class="sub-headline">Order Online from This Shop in Minutes</div>
+
+      <div class="qr-box">
+        <img
+          class="qr-img"
+          src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&ecc=H&data=https://bommalinaveen098-beep.github.io/foodie-apps/customer-app.apk"
+          alt="Foodiee QR Code"
+        />
+        <img
+          class="center-logo"
+          src="./logo.png"
+          alt="Foodiee Logo"
+        />
+      </div>
+
+      <div>
+        <span class="scan-pill">📷 SCAN TO DOWNLOAD APP</span>
+      </div>
+
+      <div class="features">
+        <div class="feature-item">⚡ Fast Delivery</div>
+        <div class="feature-item">🛵 Live Tracking</div>
+        <div class="feature-item">💳 UPI / COD</div>
+      </div>
+    </div>
+
+    <div class="footer-strip">
+      Available in <span>Ichchapuram</span> • foodiee.shop
+    </div>
+  </div>
+
+  <div class="actions">
     <a
-      class="btn"
+      class="download-btn"
       href="https://bommalinaveen098-beep.github.io/foodie-apps/customer-app.apk"
       download="customer-app.apk"
     >
-      Download customer-app.apk
+      ⬇️ Download Foodiee App (APK)
     </a>
-
-    <div class="note">
-      Direct URL: https://bommalinaveen098-beep.github.io/foodie-apps/customer-app.apk
-    </div>
+    <button class="print-btn" onclick="window.print()">
+      🖨️ Print Shop Sticker / Save PDF
+    </button>
   </div>
+
 </body>
 </html>
